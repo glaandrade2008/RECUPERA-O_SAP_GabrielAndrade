@@ -1,0 +1,64 @@
+<!-- IMPORTAÇÃO DO HEADER -->
+<%- include('../partials/header') %>
+
+    <main class="container my-2 flex-grow-1">
+        <h1 class="text-center"> 
+            ESTOU NA PÁGINA DE LISTAR OS AGENDAMENTOS 
+        </h1>
+
+        <!-- BOTÃO PARA PÁGINA DE CADASTRO -->
+        <a href="/agendamentos/cadastrar">
+            <button class="btn-solid theme-accent"> + Novo agendamento </button>
+        </a>
+
+        <!-- TABELA COM OS DADOS DOS AGENDAMENTOS -->
+        <table class=" table mt-5 table-bordered border-danger theme-danger fg-primary" >
+            <thead>
+                <tr>
+                    <th scope="col"> Id </th>
+                    <th scope="col"> Data </th>
+                    <th scope="col"> Tutor </th>
+                    <th scope="col"> CPF </th>
+                    <th scope="col"> Telefone </th>
+                    <th scope="col"> Email </th>
+                    <th scope="col"> Pet </th>
+                    <th scope="col"> Espécie </th>
+                    <th scope="col"> Idade </th>
+                    <th scope="col"> Ações </th>
+                </tr>
+            </thead>
+
+            <tbody>
+                <!-- LAÇO DE REPETIÇÃO PARA INTERAGIR COM A LISTA VINDO DO BACKEND -->
+                <% listaAgendamentos.forEach( agendamento => { %>
+                    <!-- listaAgendamentos - lista vinda do banco -->
+                    <!-- agendamento - cada indice da lista "listaAgendamentos" -->
+                     <tr>
+                        <td> <%= agendamento.id_agendamento %>  </td>
+                        <td> <%= agendamento.data %> </td>
+                        <td> <%= agendamento.tutor_nome %> </td>
+                        <td> <%= agendamento.cpf %> </td>
+                        <td> <%= agendamento.telefone %> </td>
+                        <td> <%= agendamento.email %> </td>
+                        <td> <%= agendamento.pet_nome %> </td>
+                        <td> <%= agendamento.especie %> </td>
+                        <td> <%= agendamento.idade %> </td>
+                        <!-- BOTÕES DE AÇÕES -->
+                        <td class="d-flex justify-content-center gap-3">
+                            <!-- BOTÃO DE EDITAR -->
+                            <a href="/agendamentos/editar/<%= agendamento.id_agendamento %>">
+                                <button class="btn-solid theme-warning"> 
+                                    Editar 
+                                </button>
+                            </a>
+                        </td>
+                     </tr>
+                <% }) %>
+
+            </tbody>
+        </table>
+
+    </main>
+
+<!-- IMPORTAÇÃO DO FOOTER -->
+<%- include('../partials/footer') %>

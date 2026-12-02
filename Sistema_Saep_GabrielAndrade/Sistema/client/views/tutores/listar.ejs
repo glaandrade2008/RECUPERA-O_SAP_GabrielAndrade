@@ -1,0 +1,56 @@
+<!-- IMPORTAÇÃO DO HEADER -->
+<%- include('../partials/header') %>
+
+    <main class="container my-2 flex-grow-1">
+        <h1 class="text-center"> 
+            ESTOU NA PÁGINA DE LISTAR OS TUTORES 
+        </h1>
+
+        <!-- BOTÃO PARA PÁGINA DE CADASTRO -->
+        <a href="/tutores/cadastrar">
+            <button class="btn-solid theme-accent"> + Novo tutor </button>
+        </a>
+
+        <!-- TABELA COM OS DADOS DOS TUTORES -->
+        <table class=" table mt-5 table-bordered border-danger theme-danger fg-primary" >
+            <thead>
+                <tr>
+                    <th scope="col"> Id </th>
+                    <th scope="col"> Nome </th>
+                    <th scope="col"> CPF </th>
+                    <th scope="col"> Telefone </th>
+                    <th scope="col"> Email </th>
+                    <th scope="col"> Ações </th>
+                </tr>
+            </thead>
+
+            <tbody>
+                <!-- LAÇO DE REPETIÇÃO PARA INTERAGIR COM A LISTA VINDO DO BACKEND -->
+                <% listaTutores.forEach( tutor => { %>
+                    <!-- listaTutores - lista vinda do banco -->
+                    <!-- tutor - cada indice da lista "listaTutores" -->
+                     <tr>
+                        <td> <%= tutor.id_tutor %>  </td>
+                        <td> <%= tutor.nome %> </td>
+                        <td> <%= tutor.cpf %> </td>
+                        <td> <%= tutor.telefone %> </td>
+                        <td> <%= tutor.email %> </td>
+                        <!-- BOTÕES DE AÇÕES -->
+                        <td class="d-flex justify-content-center gap-3">
+                            <!-- BOTÃO DE EDITAR -->
+                            <a href="/tutores/editar/<%= tutor.id_tutor %>">
+                                <button class="btn-solid theme-warning"> 
+                                    Editar 
+                                </button>
+                            </a>
+                        </td>
+                     </tr>
+                <% }) %>
+
+            </tbody>
+        </table>
+
+    </main>
+
+<!-- IMPORTAÇÃO DO FOOTER -->
+<%- include('../partials/footer') %>
